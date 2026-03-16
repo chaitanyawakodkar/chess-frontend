@@ -1,0 +1,492 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.controls {
+  margin-bottom: 20px;
+}
+
+.connect-btn {
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.status {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+/* Clock and User Profile Layout - chess.com style enhancements */
+
+.clock-container {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.player-clock {
+    margin-top: 5px;
+}
+
+.opponent-clock {
+    margin-bottom: 5px;
+}
+
+.row {
+  display: flex;
+}
+
+.square {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.piece-img {
+  width: 90%;
+  height: 90%;
+  /* pointer-events: none; removed to allow drag */
+}
+
+/* Un-flip pieces when board is flipped so they remain upright */
+/* .piece-img.flipped removed as .square is already rotated */
+
+.square.white {
+  background-color: #f0d9b5;
+}
+
+.square.black {
+  background-color: #b58863;
+}
+
+.square.selected {
+  background-color: #7b61ff !important;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.board.flipped {
+  transform: rotate(180deg);
+}
+
+.board.flipped .square {
+  transform: rotate(180deg);
+}
+
+.clocks-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.clock {
+  background: #212121;
+  color: #fff;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 120px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent; /* Bottom border instead of full border */
+}
+
+.clock.active {
+  border-color: #f0d9b5;
+  background: #3d3d3d;
+  box-shadow: 0 0 15px rgba(240, 217, 181, 0.4);
+  animation: pulse 2s infinite;
+}
+
+.clock.low-time {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
+}
+
+.clock.active.low-time {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 20px rgba(255, 77, 77, 0.7);
+}
+
+.player-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  text-transform: capitalize;
+}
+
+.time-display {
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.game-over-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: overlayFadeIn 0.4s ease-out;
+}
+
+.game-over-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 40px 60px;
+  border-radius: 24px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  animation: cardSlideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.game-over-card h2 {
+  font-size: 2.5rem;
+  margin: 0 0 10px 0;
+  color: #1a1a1a;
+  /* Explicit dark color for visibility */
+  font-weight: 800;
+}
+
+.game-over-card p {
+  font-size: 1.5rem;
+  color: #333;
+  /* Explicit dark color for visibility */
+  margin: 10px 0 300px 0;
+  /* Note: user code had 30px, keeping my polish */
+  font-weight: 500;
+}
+
+/* Correcting my margin-bottom which I messed up in a thought above */
+.game-over-card p {
+  margin-bottom: 30px;
+}
+
+.game-over-card button {
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  background: #1a1a1a;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-top: 10px;
+}
+
+.rematch-pending {
+  color: #666;
+  font-style: italic;
+  margin: 10px 0;
+}
+
+.rematch-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.rematch-options .accept-btn {
+  background: #4CAF50;
+}
+
+.rematch-options .decline-btn {
+  background: #f4f4f4;
+  color: #333;
+}
+
+.close-btn {
+  background: #eee !important;
+  color: #333 !important;
+  font-size: 0.9rem !important;
+  padding: 8px 16px !important;
+}
+
+.game-over-card button:hover {
+  background: #333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.game-over-card button:active {
+  transform: translateY(0);
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.time-control-selector {
+  margin: 20px 0;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.time-control-selector h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.time-options {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.time-option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 15px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 100px;
+}
+
+.time-option-btn:hover:not(:disabled) {
+  border-color: #4CAF50;
+  background: #f0fdf4;
+}
+
+.time-option-btn.active {
+  border-color: #4CAF50;
+  background: #e8f5e9;
+  box-shadow: 0 2px 6px rgba(76, 175, 80, 0.2);
+}
+
+.time-option-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+.time-option-btn .icon {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.time-option-btn .label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.game-controls {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.lobby {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.find-match-btn {
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+}
+
+.find-match-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+}
+
+.waiting-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #f3f3f3;
+  border-top: 5px solid #4CAF50;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.promotion-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  animation: overlayFadeIn 0.3s ease-out;
+}
+
+.promotion-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: cardSlideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.promotion-card h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.promotion-options {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.promotion-option-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  border: 2px solid #eee;
+  background: #fdfdfd;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 90px;
+}
+
+.promotion-option-btn:hover {
+  border-color: #4CAF50;
+  background: #f0fdf4;
+  transform: translateY(-4px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.promotion-piece-img {
+  width: 50px;
+  height: 50px;
+  margin-bottom: 8px;
+}
+
+.promotion-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+}
